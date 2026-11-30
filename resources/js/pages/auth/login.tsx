@@ -480,12 +480,12 @@ export default function Login() {
                                 <span aria-hidden className="text-gray-300">
                                     |
                                 </span>
-                                <a
+                                <Link
                                     href="/request-access"
                                     className="font-semibold text-green-700 hover:underline"
                                 >
                                     Request access
-                                </a>
+                                </Link>
                             </div>
                         </>
                     )}
