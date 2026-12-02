@@ -212,9 +212,9 @@ export default function Login() {
     const plainInput = inputBase.replace("pl-11", "pl-4");
 
     return (
-        <div className="grid min-h-screen lg:grid-cols-2">
-            {/* Brand panel */}
-            <aside className="relative hidden overflow-hidden bg-gradient-to-br from-green-800 via-green-700 to-emerald-900 lg:flex lg:flex-col lg:justify-between lg:p-12">
+        <div className="grid h-dvh overflow-hidden lg:grid-cols-2">
+            {/* Brand panel — stays fixed; only the form column scrolls */}
+            <aside className="relative hidden h-full overflow-hidden bg-gradient-to-br from-green-800 via-green-700 to-emerald-900 lg:flex lg:flex-col lg:justify-between lg:p-12">
                 <div
                     aria-hidden
                     className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-white/5"
@@ -247,7 +247,8 @@ export default function Login() {
             </aside>
 
             {/* Form panel */}
-            <main className="flex items-center justify-center bg-gray-50 px-6 py-12">
+            <main className="h-full min-h-0 overflow-y-auto bg-gray-50">
+                <div className="flex min-h-full items-center justify-center px-6 py-12">
                 <div className="w-full max-w-md">
                     {/* Mobile brand */}
                     <div className="mb-8 flex items-center gap-3 lg:hidden">
@@ -687,6 +688,7 @@ export default function Login() {
                             </p>
                         </div>
                     )}
+                </div>
                 </div>
             </main>
         </div>

@@ -97,11 +97,11 @@ export default function RequestAccess({ offices }: { offices: Office[] }) {
     const icon = "h-5 w-5";
 
     return (
-        <div className="grid min-h-screen lg:grid-cols-2">
+        <div className="grid h-dvh overflow-hidden lg:grid-cols-2">
             <Head title="DENR RDAC IV-A – Request Access" />
 
             {/* Brand panel */}
-            <aside className="relative hidden overflow-hidden bg-gradient-to-br from-green-800 via-green-700 to-emerald-900 lg:flex lg:flex-col lg:justify-between lg:p-12">
+            <aside className="relative hidden h-full overflow-hidden bg-gradient-to-br from-green-800 via-green-700 to-emerald-900 lg:flex lg:flex-col lg:justify-between lg:p-12">
                 <div
                     aria-hidden
                     className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-white/5"
@@ -138,7 +138,8 @@ export default function RequestAccess({ offices }: { offices: Office[] }) {
             </aside>
 
             {/* Form panel */}
-            <main className="flex items-center justify-center bg-gray-50 px-6 py-12">
+            <main className="h-full min-h-0 overflow-y-auto bg-gray-50">
+                <div className="flex min-h-full items-center justify-center px-6 py-12">
                 <div className="w-full max-w-md">
                     {/* Mobile brand */}
                     <div className="mb-8 flex items-center gap-3 lg:hidden">
@@ -390,6 +391,7 @@ export default function RequestAccess({ offices }: { offices: Office[] }) {
                     <p className="mt-8 text-center text-xs text-gray-400">
                         Having trouble? Contact your system administrator.
                     </p>
+                </div>
                 </div>
             </main>
         </div>
