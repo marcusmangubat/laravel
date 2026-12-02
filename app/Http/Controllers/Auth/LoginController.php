@@ -92,11 +92,11 @@ class LoginController extends Controller
         ])->save();
 
         // 10. Redirect based on the account's role (full page load)
-        return Inertia::location(route(
-            $user->role === 'admin'
-                ? 'admin.dashboard'
-                : 'field.dashboard'
-        ));
+      $dashboardRoute = $user->role === 'admin'
+    ? 'admin.dashboard'
+    : 'field.dashboard';
+
+    return redirect()->route($dashboardRoute, [], 303);
     }
 
     // Log out
