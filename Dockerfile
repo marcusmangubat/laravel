@@ -111,7 +111,7 @@ RUN chmod +x /start.sh \
 
 ENV APP_ENV=production
 ENV APP_DEBUG=false
-
+ 
 EXPOSE 10000
 
 CMD ["/start.sh"]
