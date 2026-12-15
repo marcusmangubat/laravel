@@ -14,7 +14,7 @@ test('Inertia requests receive a valid page when a route returns plain JSON', fu
         ->assertJsonPath('component', 'errors/http')
         ->assertJsonPath('props.status', 500);
 });
-
+ 
 test('ordinary JSON requests are left unchanged', function () {
     Route::middleware('web')->get('/test/plain-json', fn () => response()->json(['ok' => true]));
 
