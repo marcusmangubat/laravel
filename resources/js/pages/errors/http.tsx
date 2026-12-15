@@ -5,9 +5,9 @@ type Props = {
 const messages: Record<number, string> = {
     403: "You don't have permission to access this page.",
     404: "The page you're looking for could not be found.",
-    419: 'Your session expired. Sign in again to continue.',
-    500: 'The server could not complete this request.',
-    503: 'The service is temporarily unavailable.',
+    419: "Your session expired. Sign in again to continue.",
+    500: "The server could not complete this request.",
+    503: "The service is temporarily unavailable.",
 };
 
 export default function HttpError({ status }: Props) {
@@ -19,7 +19,7 @@ export default function HttpError({ status }: Props) {
                 </p>
                 <h1 className="mt-3 text-2xl font-semibold">Request failed</h1>
                 <p className="mt-2 text-sm leading-6 text-slate-600">
-                    {messages[status] ?? 'The request could not be completed.'}
+                    {messages[status] ?? "The request could not be completed."}
                 </p>
                 <a
                     href="/"
