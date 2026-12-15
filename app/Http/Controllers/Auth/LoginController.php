@@ -42,7 +42,10 @@ class LoginController extends Controller
         }
 
         // 4. Check whether the account is locked
-        if ($user->locked_until && $user->locked_until->isFuture()) {
+        if (
+            $user->locked_until &&
+            \Illuminate\Support\Carbon::parse($user->locked_until)->isFuture()
+        ) {
             return back()->withErrors($error);
         }
 
