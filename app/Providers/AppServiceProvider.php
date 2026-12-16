@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 
@@ -27,6 +28,14 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+
+        // EthioDeploy (and any TLS-terminating proxy) serves the browser over
+        // HTTPS while PHP receives plain HTTP. Absolute URLs must stay https
+        // so Inertia and axios are not sent to a different origin.
+        $appUrl = (string) config('app.url');
+        if (str_starts_with($appUrl, 'https://')) {
+            URL::forceScheme('https');
+        }
 
         RateLimiter::for('password-reset', function (Request $request) {
             $action = (string) $request->input('action', 'unknown');

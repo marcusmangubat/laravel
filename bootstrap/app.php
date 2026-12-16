@@ -19,8 +19,18 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
 
-        // Trust Render reverse proxy to recognize HTTPS requests
-        $middleware->trustProxies(at: '*');
+        // EthioDeploy's proxy (Traefik, often with Cloudflare in front) terminates
+        // TLS and forwards plain HTTP with X-Forwarded-Proto. Trusting it keeps
+        // generated URLs, Secure cookies, and Inertia visits on the https origin.
+        $middleware->trustProxies(
+            at: '*',
+            headers: Request::HEADER_X_FORWARDED_FOR |
+                Request::HEADER_X_FORWARDED_HOST |
+                Request::HEADER_X_FORWARDED_PORT |
+                Request::HEADER_X_FORWARDED_PROTO |
+                Request::HEADER_X_FORWARDED_PREFIX |
+                Request::HEADER_X_FORWARDED_AWS_ELB,
+        );
 
         // Custom middleware aliases
         $middleware->alias([
