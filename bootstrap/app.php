@@ -1,10 +1,9 @@
 
 <?php
 
-use App\Http\Middleware\EnsureAdmin;
-use App\Http\Middleware\EnsureFieldOffice;
-use App\Http\Middleware\EnsureInertiaResponse;
 use App\Http\Middleware\HandleInertiaRequests;
+use App\Http\Middleware\EnsureFieldOffice;
+use App\Http\Middleware\EnsureAdmin;
 use App\Http\Middleware\PreventBackHistory;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -30,16 +29,16 @@ return Application::configure(basePath: dirname(__DIR__))
             'nocache' => PreventBackHistory::class,
         ]);
 
-        // Web middleware 
+        // Web middleware
         $middleware->web(append: [
             HandleInertiaRequests::class,
             AddLinkHeadersForPreloadedAssets::class,
-            EnsureInertiaResponse::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
-            fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
+            fn (Request $request) =>
+                $request->is('api/*') || $request->expectsJson(),
         );
     })
     ->create();
