@@ -66,7 +66,7 @@ RUN npm run build
 FROM php:8.3-fpm-bookworm AS production
 
 RUN apt-get update && apt-get install -y \
-    nginx bash \
+    nginx bash curl \
     libicu72 libzip4 libpng16-16 \
     libjpeg62-turbo libfreetype6 \
     libonig5 libcurl4 libxml2 libstdc++6 \
@@ -111,7 +111,12 @@ RUN chmod +x /start.sh \
 
 ENV APP_ENV=production
 ENV APP_DEBUG=false
- 
+ENV PORT=3000
+
 EXPOSE 3000
+
+# EthioDeploy runs this inside the container. /up is Laravel's health route.
+HEALTHCHECK --interval=15s --timeout=5s --start-period=90s --retries=5 \
+    CMD curl -fsS http://127.0.0.1:3000/up || exit 1
 
 CMD ["/start.sh"]
